@@ -1,0 +1,38 @@
+HOW TO GET THE DATA
+
+The microdata are not included in this repository. They can be downloaded
+free of charge from the ISTAT website (page in Italian):
+
+  Labour Force Survey - quarterly cross-sectional data
+  (Rilevazione sulle forze di lavoro - dati trasversali trimestrali)
+  Public use files (mIcro.STAT)
+  https://www.istat.it/microdati/rilevazione-sulle-forze-di-lavoro-dati-trasversali-trimestrali/
+
+FILES NEEDED
+  All 4 quarters of each year from 2018 to 2025 (32 text files).
+  Copy them into this folder and keep the original names, for example:
+  RCFL_Microdati_2024_Quarto_trimestre.txt  (Quarto trimestre = Q4)
+
+VARIABLES USED
+                              2018-2020    2021-2025
+  Age class                   CLETAS       CLETAS
+  Labour status               COND3        COND3
+  Region (17 = Basilicata)    REG          REGMCR
+  Sampling weight             COEFMI       COEF_CCP
+  Formal education            EDUCST       EDUCFED4
+  Non-formal training         COURAT       EDUCNFE4
+  2025 only: DURAD (unemployment duration, in months),
+             CAT12 (sector, Ateco 2007 in 12 classes)
+
+NOTES
+  - CLETAS: 5 = 15-19, 6 = 20-24, 7 = 25-29, 8 = 30-34 years.
+  - COND3: 1 = employed, 2 = unemployed, 3 = inactive.
+  - In 2021 Q1 the COEF_CCP weights are on a 1/10 scale compared with the
+    other quarters: script 02 corrects them.
+  - After this correction, the sums of weights are about 10 times the actual
+    population (about 120 million for Italy 15-34 instead of 12 million).
+    Percentages are not affected; divide by 10 to estimate people.
+  - Survey definitions change in 2021: compare 2018-2020 with later years
+    with caution.
+
+Data source: ISTAT, Labour Force Survey.
